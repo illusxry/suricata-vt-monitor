@@ -1,0 +1,11 @@
+{
+  "eve": "data/eve_sample.json",
+  "vt_json": "data/virustotal_sample.json",
+  "out": "results",
+  "dns_threshold": 6,
+  "window_seconds": 60,
+  "vt_threshold": 3,
+  "virustotal_api_key": "",
+  "telegram_bot_token": "",
+  "telegram_chat_id": ""
+}

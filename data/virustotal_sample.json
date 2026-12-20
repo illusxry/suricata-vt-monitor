@@ -1,0 +1,44 @@
+{
+  "198.51.100.27": {
+    "data": {
+      "type": "ip_address",
+      "id": "198.51.100.27",
+      "attributes": {"last_analysis_stats": {"malicious": 5, "suspicious": 2, "harmless": 60, "undetected": 12, "timeout": 0}}
+    }
+  },
+  "198.51.100.33": {
+    "data": {
+      "type": "ip_address",
+      "id": "198.51.100.33",
+      "attributes": {"last_analysis_stats": {"malicious": 4, "suspicious": 1, "harmless": 60, "undetected": 14, "timeout": 0}}
+    }
+  },
+  "203.0.113.53": {
+    "data": {
+      "type": "ip_address",
+      "id": "203.0.113.53",
+      "attributes": {"last_analysis_stats": {"malicious": 0, "suspicious": 0, "harmless": 65, "undetected": 14, "timeout": 0}}
+    }
+  },
+  "192.0.2.88": {
+    "data": {
+      "type": "ip_address",
+      "id": "192.0.2.88",
+      "attributes": {"last_analysis_stats": {"malicious": 0, "suspicious": 0, "harmless": 62, "undetected": 17, "timeout": 0}}
+    }
+  },
+  "203.0.113.77": {
+    "data": {
+      "type": "ip_address",
+      "id": "203.0.113.77",
+      "attributes": {"last_analysis_stats": {"malicious": 0, "suspicious": 1, "harmless": 58, "undetected": 20, "timeout": 0}}
+    }
+  },
+  "198.51.100.62": {
+    "data": {
+      "type": "ip_address",
+      "id": "198.51.100.62",
+      "attributes": {"last_analysis_stats": {"malicious": 0, "suspicious": 0, "harmless": 63, "undetected": 16, "timeout": 0}}
+    }
+  }
+}

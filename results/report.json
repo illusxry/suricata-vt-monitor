@@ -1,0 +1,144 @@
+{
+  "demo": true,
+  "sources": {
+    "suricata": {
+      "file": "eve_sample.json",
+      "events": 23,
+      "skipped": 0,
+      "status": "ok",
+      "dns_requests": 12,
+      "urgent_alerts": 3
+    },
+    "virustotal": {
+      "mode": "demo",
+      "status": "ok",
+      "reports_loaded": 6,
+      "addresses_in_log": 6
+    }
+  },
+  "thresholds": {
+    "dns_requests": 6,
+    "dns_window_seconds": 60,
+    "vt_malicious": 3
+  },
+  "findings": [
+    {
+      "ip": "198.51.100.27",
+      "score": 95,
+      "risk": "критический",
+      "sources": [
+        "Suricata",
+        "VirusTotal"
+      ],
+      "correlated": true,
+      "action": "simulate_block_and_notify",
+      "evidence": [
+        {
+          "source": "Suricata",
+          "rule": "urgent_alert",
+          "points": 50,
+          "details": "LAB External connection requires review",
+          "severity": 1,
+          "time": "2026-12-19T10:01:07.078624+00:00",
+          "src_ip": "198.51.100.27",
+          "dest_ip": "10.10.0.24"
+        },
+        {
+          "source": "VirusTotal",
+          "rule": "vt_malicious",
+          "points": 45,
+          "details": "Отметок malicious: 5",
+          "analysis_stats": {
+            "malicious": 5,
+            "suspicious": 2,
+            "harmless": 60,
+            "undetected": 12
+          }
+        }
+      ]
+    },
+    {
+      "ip": "198.51.100.33",
+      "score": 80,
+      "risk": "высокий",
+      "sources": [
+        "Suricata",
+        "VirusTotal"
+      ],
+      "correlated": true,
+      "action": "notify",
+      "evidence": [
+        {
+          "source": "Suricata",
+          "rule": "urgent_alert",
+          "points": 35,
+          "details": "LAB External traffic to monitored service",
+          "severity": 2,
+          "time": "2026-12-19T10:02:26.178624+00:00",
+          "src_ip": "198.51.100.33",
+          "dest_ip": "10.10.0.34"
+        },
+        {
+          "source": "VirusTotal",
+          "rule": "vt_malicious",
+          "points": 45,
+          "details": "Отметок malicious: 4",
+          "analysis_stats": {
+            "malicious": 4,
+            "suspicious": 1,
+            "harmless": 60,
+            "undetected": 14
+          }
+        }
+      ]
+    },
+    {
+      "ip": "203.0.113.53",
+      "score": 35,
+      "risk": "средний",
+      "sources": [
+        "Suricata"
+      ],
+      "correlated": false,
+      "action": "review",
+      "evidence": [
+        {
+          "source": "Suricata",
+          "rule": "urgent_alert",
+          "points": 35,
+          "details": "LAB Unexpected traffic to monitored service",
+          "severity": 2,
+          "time": "2026-12-19T10:01:14.119101+00:00",
+          "src_ip": "203.0.113.53",
+          "dest_ip": "10.10.0.31"
+        }
+      ]
+    },
+    {
+      "ip": "10.10.0.24",
+      "score": 25,
+      "risk": "низкий",
+      "sources": [
+        "Suricata"
+      ],
+      "correlated": false,
+      "action": "log",
+      "evidence": [
+        {
+          "source": "Suricata",
+          "rule": "dns_burst",
+          "points": 25,
+          "details": "7 DNS-запросов за окно 60 с",
+          "count": 7,
+          "first": "2026-12-19T10:00:05.202174+00:00",
+          "last": "2026-12-19T10:00:36.139263+00:00"
+        }
+      ]
+    }
+  ],
+  "notification": {
+    "console": true,
+    "telegram": "disabled"
+  },
+  "warnings": []
+}
