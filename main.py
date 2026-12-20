@@ -47,6 +47,7 @@ def parse_args():
     parser.add_argument("--vt-threshold", type=positive_int, help="минимум отметок malicious в VirusTotal")
     parser.add_argument("--telegram", action="store_true", help="отправить сводку в свой Telegram-чат")
     args = parser.parse_args()
+    explicit_vt_file = args.vt_json is not None
     config_path = args.config or HERE / "config.json"
     try:
         if args.config or config_path.exists():
@@ -81,7 +82,8 @@ def parse_args():
     args.out = args.out or HERE / "results"
     if args.vt_ip and args.eve.resolve() == SAMPLE_EVE:
         parser.error("для --vt-ip укажи свой журнал через --eve или в настройках")
-    if not args.vt_ip and args.eve.resolve() != SAMPLE_EVE and args.vt_json.resolve() == SAMPLE_VT:
+    if (not (args.vt_ip or explicit_vt_file)
+            and args.eve.resolve() != SAMPLE_EVE and args.vt_json.resolve() == SAMPLE_VT):
         parser.error("для своего журнала укажи --vt-json или --vt-ip")
     return args
 

@@ -1,12 +1,15 @@
 import json
 import tempfile
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import pandas as pd
 
-from main import EVENT_COLUMNS, correlate_findings, load_eve, max_dns_window
+from main import EVENT_COLUMNS, SAMPLE_VT, correlate_findings, load_eve, max_dns_window, parse_args, run
 
 
 def events_frame(rows):
@@ -22,6 +25,19 @@ def reputation(malicious):
 class AnalysisTests(unittest.TestCase):
     def setUp(self):
         self.args = SimpleNamespace(dns_threshold=3, window_seconds=60, vt_threshold=3)
+
+    def test_explicit_vt_snapshot_still_works_when_eve_is_missing(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)
+            argv = ["main.py", "--eve", str(path / "missing.json"),
+                    "--vt-json", str(SAMPLE_VT), "--out", str(path)]
+            with patch("sys.argv", argv), redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+                run(parse_args())
+            report = json.loads((path / "report.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(report["sources"]["suricata"]["status"], "unavailable")
+        self.assertEqual(report["sources"]["virustotal"]["reports_loaded"], 6)
+        self.assertTrue(report["findings"])
 
     def test_eve_parser_orders_events_and_skips_malformed_lines(self):
         later = {
